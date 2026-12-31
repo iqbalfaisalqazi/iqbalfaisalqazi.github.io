@@ -13,7 +13,7 @@
 
 window.SITE = {
   name: 'Iqbal Faisal Qazi',
-  github: 'https://github.com/iqbalfaisal579',                    // set to '' to hide
+  github: 'https://github.com/iqbalfaisalqazi',                    // set to '' to hide
   linkedin: 'https://www.linkedin.com/in/iqbal-faisal-0b46083ba/', // set to '' to hide
   updated: '2026-12-31',
 };
