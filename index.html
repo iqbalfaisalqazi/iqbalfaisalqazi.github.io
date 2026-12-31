@@ -1,0 +1,196 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Iqbal Faisal Qazi · Project Archive</title>
+  <meta name="description" content="Projects by Iqbal Faisal Qazi, a Computer Science student specialising in Digital Forensics. Live ones open in a click.">
+  <meta name="theme-color" content="#090c10">
+  <meta name="color-scheme" content="dark">
+  <link rel="icon" type="image/svg+xml" href="assets/favicon.svg">
+  <!-- Play the intro once per visit, and not for people who ask for reduced motion. -->
+  <script>
+    (function () {
+      try {
+        var r = document.documentElement;
+        var force = location.hash === '#capture';
+        if (force || (!sessionStorage.getItem('qi-intro-seen') && !matchMedia('(prefers-reduced-motion: reduce)').matches)) {
+          r.classList.add('intro-on');
+          setTimeout(function () { r.classList.remove('intro-on'); }, 9000); // safety net
+        }
+      } catch (e) {}
+    })();
+  </script>
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/intro.css">
+</head>
+<body>
+  <!-- ───────────── intro: secure-channel trace (decorative, skippable) ───────────── -->
+  <div class="intro" id="intro" aria-hidden="true">
+    <canvas id="bg"></canvas>
+    <div class="i-ruler"></div>
+    <div class="stage" id="istage">
+      <div class="content">
+        <div class="i-eyebrow" id="iEyebrow">Case file · Secure channel</div>
+        <div class="i-st a">Establishing connection<span class="dots"></span></div>
+        <div class="i-st b">Access granted</div>
+
+        <div class="link l1"></div><div class="link l2"></div><div class="link l3"></div>
+        <div class="node n1"><i></i><b>YOU</b><span>10.0.0.12</span></div>
+        <div class="node n2"><i></i><b>RELAY-01</b><span>10.0.4.1</span></div>
+        <div class="node n3"><i></i><b>ARCHIVE</b><span>10.0.9.7</span></div>
+        <div class="node n4"><i></i><b>INDEX</b><span>10.0.9.20</span></div>
+
+        <div class="pk k1" style="--d:800ms"></div><div class="pk k1" style="--d:980ms"></div><div class="pk k1" style="--d:1160ms"></div><div class="pk back k1" style="--d:1280ms"></div>
+        <div class="pk k2" style="--d:1450ms"></div><div class="pk k2" style="--d:1630ms"></div><div class="pk k2" style="--d:1810ms"></div><div class="pk back k2" style="--d:1930ms"></div>
+        <div class="pk k3" style="--d:2100ms"></div><div class="pk k3" style="--d:2280ms"></div><div class="pk k3" style="--d:2460ms"></div><div class="pk back k3" style="--d:2580ms"></div>
+
+        <div class="panel side l">
+          <div class="bar"><span>Network</span><span>live</span></div>
+          <div class="kv">
+            <div>Packets <span id="v-pk">0</span></div>
+            <div>Throughput <span id="v-tp">0 Mb/s</span></div>
+            <div>Latency <span id="v-lt">0 ms</span></div>
+            <div>Hops <span id="v-hp">0 / 3</span></div>
+          </div>
+          <canvas id="spark" width="568" height="124"></canvas>
+        </div>
+
+        <div class="panel log">
+          <div class="bar"><span>Trace · session 7f3a</span><span>Route: you → archive</span></div>
+          <div class="rows">
+            <div class="row r1"><span class="t">00:00.40</span><span><b>$</b> trace --route archive.local</span></div>
+            <div class="row r2"><span class="t">00:00.90</span><span>SYN → relay-01 &nbsp;<span class="ok">ACK</span></span></div>
+            <div class="row r3"><span class="t">00:01.20</span><span>key exchange x25519 &nbsp;<span class="ok">ok</span></span></div>
+            <div class="row r4"><span class="t">00:01.50</span><span>relay-01 → archive &nbsp;<span class="ok">handshake ok</span></span></div>
+            <div class="row r5"><span class="t">00:02.15</span><span>fetching <b id="iCount">04</b> exhibits … <span class="ok">done</span></span></div>
+            <div class="row r6"><span class="t">00:02.75</span><span>index hash verified <span class="am" id="iHash">b1249847c405</span></span></div>
+            <div class="row r7"><span class="t">00:03.25</span><span class="ok">ACCESS GRANTED</span></div>
+          </div>
+        </div>
+
+        <div class="panel side r">
+          <div class="bar"><span>Session</span><span>7F3A-91C2</span></div>
+          <div class="kv">
+            <div>Cipher <span id="v-ci">—</span></div>
+            <div>Key <span id="v-ky">—</span></div>
+            <div>Integrity <span id="v-in" class="a">pending</span></div>
+            <div>Exhibits <span id="v-ex">0 / 4</span></div>
+            <div>Origin <span>local</span></div>
+            <div>Status <span id="v-st" class="a">negotiating</span></div>
+          </div>
+        </div>
+
+        <div class="prog"><div class="r"><span>Transferring</span><span id="pct">0%</span></div><div class="b"><i></i></div></div>
+        <div class="skip">Click or press <kbd>any key</kbd> to skip</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="ruler" aria-hidden="true"></div>
+
+  <header class="top">
+    <div class="wrap top-in">
+      <a class="brand" href="#top" id="brand"><span class="mark" aria-hidden="true"></span><span id="brandName">Iqbal Faisal Qazi</span></a>
+      <div class="top-meta">
+        <span class="live-dot" aria-hidden="true"></span>
+        <span>INDEX <b id="idxHash">············</b></span>
+        <a id="ghLink" class="gh" href="#" target="_blank" rel="noopener noreferrer" hidden>GitHub <span aria-hidden="true">↗</span></a>
+        <a id="liLink" class="gh" href="#" target="_blank" rel="noopener noreferrer" hidden>LinkedIn <span aria-hidden="true">↗</span></a>
+      </div>
+    </div>
+  </header>
+
+  <main class="wrap" id="top">
+    <section class="hero">
+      <p class="eyebrow">Case file · Iqbal Faisal Qazi</p>
+      <h1>Projects,<br>logged as evidence.</h1>
+      <p class="lede">I'm a Computer Science student specialising in Digital Forensics at Asia Pacific University, Kuala Lumpur. Here are the forensic investigations, websites, designs and volunteer work I've done. Live projects open in one click.</p>
+
+      <nav class="jump" aria-label="Sections">
+        <a href="#projects">Projects</a>
+        <a href="#certificates">Certificates</a>
+        <a href="#activities">Activities</a>
+        <a href="#profile">Profile</a>
+      </nav>
+
+      <div class="stats" id="stats" aria-label="Archive summary"></div>
+    </section>
+
+    <section class="board" id="projects" aria-labelledby="listLabel">
+      <div class="toolbar">
+        <div class="filters" role="group" aria-label="Filter projects">
+          <button class="chip" data-filter="all" aria-pressed="true">All</button>
+          <button class="chip" data-filter="online" aria-pressed="false"><i class="dot on"></i>Online</button>
+          <button class="chip" data-filter="offline" aria-pressed="false"><i class="dot off"></i>Offline</button>
+        </div>
+        <div class="tools">
+          <span class="count" id="count" aria-live="polite"></span>
+          <button class="link-btn" id="toggleAll" type="button">Expand all</button>
+        </div>
+      </div>
+      <h2 class="sr-only" id="listLabel">Projects</h2>
+      <ol class="cases" id="cases"></ol>
+      <noscript><p class="noscript">This page needs JavaScript to list the projects.</p></noscript>
+    </section>
+
+    <!-- ───────────── certificates and activities (edit them in js/projects.js) ───────────── -->
+    <section class="extra" id="certificates" aria-labelledby="certLabel">
+      <p class="eyebrow">Credentials</p>
+      <h2 id="certLabel">Certificates</h2>
+      <ol class="cases" id="certList"></ol>
+    </section>
+
+    <section class="extra" id="activities" aria-labelledby="actLabel">
+      <p class="eyebrow">Beyond coursework</p>
+      <h2 id="actLabel">Activities</h2>
+      <ol class="cases" id="actList"></ol>
+    </section>
+
+    <!-- ───────────── subject profile (edit the text here) ───────────── -->
+    <section class="profile" id="profile" aria-labelledby="profLabel">
+      <p class="eyebrow">Subject profile</p>
+      <h2 id="profLabel">Who is behind the evidence</h2>
+      <p class="prof-lede">A motivated Computer Science undergraduate specialising in Digital Forensics. Currently building practical skills in computer systems, programming, database management, malware analysis, memory and disk forensics, and forensic investigation. Analytical, detail-oriented and keen to gain practical industry experience.</p>
+
+      <div class="prof-grid">
+        <div class="pcard">
+          <h3>Education</h3>
+          <ol class="tl">
+            <li><span class="yr">Sep 2025 – 2028</span><b>BSc (Hons) Computer Science, Digital Forensics</b><span>Asia Pacific University (APU), Kuala Lumpur, Malaysia</span></li>
+            <li><span class="yr">2024 – 2025</span><b>A2 level</b><span>Cadet College Petaro</span></li>
+            <li><span class="yr">2023 – 2024</span><b>AS level</b><span>Beaconhouse Margalla Campus, Islamabad</span></li>
+            <li><span class="yr">2021 – 2023</span><b>O levels</b><span>Bahria College Islamabad</span></li>
+          </ol>
+        </div>
+        <div class="pcard">
+          <h3>Skills</h3>
+          <div class="chips"><span>Python</span><span>C</span><span>HTML</span><span>PHP</span><span>JavaScript</span><span>MySQL</span><span>Linux command line</span><span>Adobe Illustrator</span><span>Canva</span></div>
+          <h3>Forensic tools</h3>
+          <div class="chips"><span>FTK Imager</span><span>Autopsy</span><span>Volatility 3</span><span>VMware</span><span>Kali Linux</span><span>VirusTotal</span></div>
+          <h3>Focus areas</h3>
+          <div class="chips"><span>Digital forensics</span><span>Malware analysis</span><span>Memory forensics</span><span>Disk forensics</span><span>Databases</span></div>
+          <h3>Languages</h3>
+          <div class="chips"><span>English</span><span>Urdu</span><span>Sindhi</span></div>
+        </div>
+      </div>
+    </section>
+
+    <footer class="foot">
+      <span>END OF INDEX</span>
+      <span class="foot-r"><button class="link-btn" id="replay" type="button">Replay intro</button></span>
+    </footer>
+  </main>
+
+  <dialog id="lightbox" class="lightbox" aria-label="Image preview">
+    <form method="dialog"><button class="lb-close" aria-label="Close preview">✕</button></form>
+    <img id="lbImg" alt="">
+    <p id="lbCap" class="lb-cap"></p>
+  </dialog>
+
+  <script src="js/projects.js"></script>
+  <script src="js/app.js"></script>
+  <script src="js/extras.js"></script>
+  <script src="js/intro.js"></script>
+</body>
+</html>

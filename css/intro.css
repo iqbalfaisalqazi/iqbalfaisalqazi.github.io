@@ -1,0 +1,117 @@
+/* ─────────────────────────────────────────────────────────────────────
+   Intro: "secure channel" trace. Plays once per visit, skippable.
+   Two layouts share one markup: .wide (1920×1080 design) and .tall (430×932, phones).
+   The design stage is scaled to fit the screen by js/intro.js (--s).
+   Animations stay paused until js/intro.js adds .run, so canvas and CSS start together.
+   ───────────────────────────────────────────────────────────────────── */
+.intro { display: none; }
+.intro-on .intro { display: block; }
+.intro-on, .intro-on body { overflow: hidden; }
+
+.intro {
+  position: fixed; inset: 0; z-index: 9999; background: var(--bg); color: var(--text); font-family: var(--mono); overflow: hidden; cursor: pointer;
+  background-image: linear-gradient(rgba(255,255,255,.028) 1px, transparent 1px), linear-gradient(90deg, rgba(255,255,255,.028) 1px, transparent 1px);
+  background-size: 48px 48px;
+  animation: i-away 600ms ease 3800ms both;
+}
+.intro, .intro *, .intro *::before, .intro *::after { animation-play-state: paused; }
+.intro.run, .intro.run *, .intro.run *::before, .intro.run *::after { animation-play-state: running; }
+.intro.skip { animation: none; opacity: 0; transition: opacity .25s ease; pointer-events: none; }
+#bg { position: absolute; inset: 0; width: 100%; height: 100%; display: block; }
+@keyframes i-away { to { opacity: 0; transform: scale(1.02); } }
+
+.i-ruler { position: absolute; left: 0; right: 0; top: 0; height: 14px; border-bottom: 1px solid var(--line);
+  background: repeating-linear-gradient(90deg, var(--line-2) 0 1px, transparent 1px 8px) bottom / 100% 5px no-repeat, repeating-linear-gradient(90deg, var(--dim) 0 1px, transparent 1px 80px) bottom / 100% 11px no-repeat, var(--bg-2);
+  animation: i-wipe 600ms cubic-bezier(.3,.7,.2,1) both; }
+
+/* scaled design stage */
+.intro .stage { position: absolute; left: 50%; top: 50%; width: 1920px; height: 1080px; margin: -540px 0 0 -960px; transform: scale(var(--s, 1)); transform-origin: center; }
+.intro .content { position: absolute; inset: 0; animation: i-gone 250ms ease 3700ms both; }
+@keyframes i-gone { to { opacity: 0; } }
+@keyframes i-pop { from { opacity: 0; } to { opacity: 1; } }
+@keyframes i-rise { from { opacity: 0; transform: translateY(12px); } to { opacity: 1; transform: none; } }
+@keyframes i-wipe { from { clip-path: inset(0 100% 0 0); } to { clip-path: inset(0 0 0 0); } }
+
+.intro .i-eyebrow { position: absolute; left: 0; right: 0; top: 118px; margin: 0; display: flex; justify-content: center; align-items: center; gap: 18px; font-size: 17px; letter-spacing: .22em; text-transform: uppercase; color: var(--amber); animation: i-pop 400ms ease 200ms both; }
+.intro .i-eyebrow::before, .intro .i-eyebrow::after { content: ''; width: 44px; height: 1px; background: var(--amber); }
+.intro .i-st { position: absolute; left: 0; right: 0; top: 156px; text-align: center; font-weight: 600; font-size: 46px; letter-spacing: .12em; text-transform: uppercase; }
+.intro .i-st.a { color: var(--text); animation: i-pop 300ms ease 400ms both, i-gone 150ms ease 3150ms both; }
+.intro .i-st.b { color: var(--green); text-shadow: 0 0 30px rgba(79,212,160,.35); animation: i-rise 400ms cubic-bezier(.2,.7,.2,1) 3200ms both; }
+.intro .dots::after { content: ''; display: inline-block; width: 1.6em; text-align: left; animation: i-dots 900ms steps(4) infinite; }
+@keyframes i-dots { 0%{content:'';} 25%{content:'.';} 50%{content:'..';} 75%{content:'...';} }
+
+/* route: four nodes, three links, packets */
+.intro .node { position: absolute; top: 270px; width: 200px; height: 120px; border: 1px solid var(--line-2); border-radius: 10px; background: var(--surface); display: grid; place-content: center; justify-items: center; gap: 6px;
+  animation: i-nodeIn 400ms cubic-bezier(.2,.7,.2,1) both, i-ok 350ms ease both; }
+.intro .node b { font-size: 20px; letter-spacing: .14em; font-weight: 600; }
+.intro .node span { font-size: 14px; color: var(--dim); letter-spacing: .08em; }
+.intro .node i { position: absolute; top: 12px; right: 12px; width: 9px; height: 9px; border-radius: 50%; background: var(--dim); animation: i-dotOk 350ms ease both; }
+.intro .n1 { left: 230px;  animation-delay: 300ms, 800ms; }  .intro .n1 i { animation-delay: 800ms; }
+.intro .n2 { left: 650px;  animation-delay: 450ms, 1500ms; } .intro .n2 i { animation-delay: 1500ms; }
+.intro .n3 { left: 1070px; animation-delay: 600ms, 2150ms; } .intro .n3 i { animation-delay: 2150ms; }
+.intro .n4 { left: 1490px; animation-delay: 750ms, 2800ms; } .intro .n4 i { animation-delay: 2800ms; }
+@keyframes i-nodeIn { from { opacity: 0; transform: translateY(14px); } to { opacity: 1; transform: none; } }
+@keyframes i-ok { to { border-color: rgba(79,212,160,.6); box-shadow: 0 0 0 1px rgba(79,212,160,.14), 0 0 40px rgba(79,212,160,.14); } }
+@keyframes i-dotOk { to { background: var(--green); box-shadow: 0 0 10px rgba(79,212,160,.8); } }
+
+.intro .link { position: absolute; top: 329px; height: 2px; width: 220px; background: var(--line-2); transform-origin: left; animation: i-draw 400ms cubic-bezier(.3,.7,.2,1) both; }
+.intro .l1 { left: 430px; animation-delay: 600ms; } .intro .l2 { left: 850px; animation-delay: 1250ms; } .intro .l3 { left: 1270px; animation-delay: 1900ms; }
+@keyframes i-draw  { from { transform: scaleX(0); } to { transform: scaleX(1); } }
+@keyframes i-drawV { from { transform: scaleY(0); } to { transform: scaleY(1); } }
+
+.intro .pk { --fx: 190px; --fy: 0px; position: absolute; top: 324px; width: 26px; height: 12px; border-radius: 3px; background: var(--amber); box-shadow: 0 0 14px rgba(242,184,75,.6); animation: i-fly 540ms linear var(--d, 0ms) both; }
+.intro .pk.back { background: var(--green); box-shadow: 0 0 12px rgba(79,212,160,.55); top: 336px; width: 18px; height: 7px; animation-name: i-flyBack; }
+.intro .pk.k1 { left: 436px; } .intro .pk.k2 { left: 856px; } .intro .pk.k3 { left: 1276px; }
+.intro .pk.back.k1 { left: 440px; } .intro .pk.back.k2 { left: 860px; } .intro .pk.back.k3 { left: 1280px; }
+@keyframes i-fly     { 0% { opacity: 0; transform: translate(0, 0); } 12% { opacity: 1; } 88% { opacity: 1; } 100% { opacity: 0; transform: translate(var(--fx), var(--fy)); } }
+@keyframes i-flyBack { 0% { opacity: 0; transform: translate(var(--fx), var(--fy)); } 12% { opacity: 1; } 88% { opacity: 1; } 100% { opacity: 0; transform: translate(0, 0); } }
+
+/* panels */
+.intro .panel { position: absolute; top: 470px; height: 340px; border: 1px solid var(--line-2); border-radius: 10px; background: rgba(13,18,24,.9); overflow: hidden; animation: i-pop 400ms ease 300ms both; }
+.intro .panel .bar { display: flex; justify-content: space-between; padding: 12px 18px; border-bottom: 1px solid var(--line); font-size: 13px; letter-spacing: .16em; text-transform: uppercase; color: var(--dim); background: var(--bg-2); }
+.intro .log { left: 580px; width: 760px; }
+.intro .log .rows { padding: 14px 18px; font-size: 17px; line-height: 1.92; color: var(--muted); }
+.intro .row { display: flex; gap: 18px; animation: i-rise 240ms ease both; }
+.intro .row .t { color: var(--dim); width: 84px; flex: none; }
+.intro .row b { color: var(--text); font-weight: 500; } .intro .row .ok { color: var(--green); } .intro .row .am { color: var(--amber); }
+.intro .r1 { animation-delay: 400ms; } .intro .r2 { animation-delay: 900ms; } .intro .r3 { animation-delay: 1200ms; } .intro .r4 { animation-delay: 1500ms; } .intro .r5 { animation-delay: 2150ms; } .intro .r6 { animation-delay: 2750ms; } .intro .r7 { animation-delay: 3250ms; }
+.intro .side { width: 320px; } .intro .side.l { left: 200px; } .intro .side.r { left: 1400px; }
+.intro .kv { padding: 14px 18px; display: grid; gap: 11px; }
+.intro .kv div { display: flex; justify-content: space-between; align-items: baseline; color: var(--dim); text-transform: uppercase; font-size: 12.5px; letter-spacing: .14em; }
+.intro .kv div span { font-size: 17px; color: var(--text); letter-spacing: .04em; text-transform: none; }
+.intro .kv .g { color: var(--green); } .intro .kv .a { color: var(--amber); }
+.intro #spark { position: absolute; left: 18px; bottom: 16px; width: 284px; height: 62px; }
+
+.intro .prog { position: absolute; left: 660px; width: 600px; top: 880px; animation: i-pop 300ms ease 400ms both, i-gone 200ms ease 3350ms both; }
+.intro .prog .r { display: flex; justify-content: space-between; font-size: 14px; letter-spacing: .16em; text-transform: uppercase; color: var(--muted); }
+.intro .prog .b { height: 5px; margin-top: 12px; background: var(--line); border-radius: 3px; overflow: hidden; position: relative; }
+.intro .prog .b i { position: absolute; inset: 0; background: var(--amber); transform-origin: left; animation: i-fill 2900ms linear 300ms both; }
+@keyframes i-fill { from { transform: scaleX(0); } to { transform: scaleX(1); } }
+.intro .skip { position: absolute; left: 0; right: 0; bottom: 40px; text-align: center; font-size: 14px; letter-spacing: .2em; text-transform: uppercase; color: var(--dim); animation: i-pop 400ms ease 800ms both, i-gone 200ms ease 3500ms both; }
+.intro .skip kbd { border: 1px solid var(--line-2); border-radius: 5px; padding: 3px 9px; font: inherit; color: var(--muted); margin: 0 6px; }
+
+/* ───────────── tall layout (phones and portrait screens) ───────────── */
+.intro.tall .stage { width: 430px; height: 932px; margin: -466px 0 0 -215px; }
+.intro.tall .i-eyebrow { top: 52px; font-size: 11px; letter-spacing: .16em; gap: 10px; }
+.intro.tall .i-eyebrow::before, .intro.tall .i-eyebrow::after { width: 22px; }
+.intro.tall .i-st { top: 82px; font-size: 19px; letter-spacing: .08em; }
+.intro.tall .node { left: 110px; width: 210px; height: 70px; gap: 3px; border-radius: 8px; }
+.intro.tall .node b { font-size: 16px; } .intro.tall .node span { font-size: 12px; }
+.intro.tall .node i { top: 9px; right: 9px; width: 7px; height: 7px; }
+.intro.tall .n1 { top: 150px; } .intro.tall .n2 { top: 266px; } .intro.tall .n3 { top: 382px; } .intro.tall .n4 { top: 498px; }
+.intro.tall .link { left: 214px; width: 2px; height: 46px; transform-origin: top; animation-name: i-drawV; }
+.intro.tall .l1 { top: 220px; } .intro.tall .l2 { top: 336px; } .intro.tall .l3 { top: 452px; }
+.intro.tall .pk { --fx: 0px; --fy: 26px; left: 210px; width: 10px; height: 16px; }
+.intro.tall .pk.back { left: 212px; width: 6px; height: 12px; }
+.intro.tall .pk.k1, .intro.tall .pk.back.k1 { top: 222px; left: 210px; } .intro.tall .pk.k2, .intro.tall .pk.back.k2 { top: 338px; left: 210px; } .intro.tall .pk.k3, .intro.tall .pk.back.k3 { top: 454px; left: 210px; }
+.intro.tall .pk.back.k1, .intro.tall .pk.back.k2, .intro.tall .pk.back.k3 { left: 212px; }
+.intro.tall .side { display: none; }
+.intro.tall .log { left: 15px; width: 400px; top: 664px; height: 200px; }
+.intro.tall .panel .bar { padding: 9px 12px; font-size: 10px; letter-spacing: .12em; }
+.intro.tall .log .rows { padding: 10px 12px; font-size: 12px; line-height: 1.75; }
+.intro.tall .row { gap: 10px; } .intro.tall .row .t { width: 54px; }
+.intro.tall .prog { left: 65px; width: 300px; top: 878px; }
+.intro.tall .prog .r { font-size: 10.5px; } .intro.tall .prog .b { height: 4px; margin-top: 8px; }
+.intro.tall .skip { bottom: 6px; font-size: 10px; letter-spacing: .14em; }
+.intro.tall .skip kbd { padding: 2px 6px; margin: 0 3px; }
+
